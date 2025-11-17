@@ -80,20 +80,17 @@ const { forwardRef, currentElement: contentElement } = useForwardExpose()
       <slot />
     </Primitive>
   </div>
-  <Primitive
-    as="style"
-    :nonce="nonce"
-  >
-    /* Hide scrollbars cross-browser and enable momentum scroll for touch
-    devices */
-    [data-reka-scroll-area-viewport] {
+</template>
+
+<style>
+  /* Hide scrollbars cross-browser and enable momentum scroll for touch devices */
+  [data-reka-scroll-area-viewport] {
     scrollbar-width:none;
     -ms-overflow-style:none;
     -webkit-overflow-scrolling:touch;
-    }
+  }
 
-    [data-reka-scroll-area-viewport]::-webkit-scrollbar {
+  [data-reka-scroll-area-viewport]::-webkit-scrollbar {
     display:none;
-    }
-  </Primitive>
-</template>
+  }
+</style>

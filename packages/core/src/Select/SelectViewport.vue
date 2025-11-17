@@ -87,13 +87,11 @@ function handleScroll(event: WheelEvent) {
   >
     <slot />
   </Primitive>
-  <Primitive
-    as="style"
-    :nonce="nonce"
-  >
-    /* Hide scrollbars cross-browser and enable momentum scroll for touch
-    devices */ [data-reka-select-viewport] { scrollbar-width:none; -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch; }
-    [data-reka-select-viewport]::-webkit-scrollbar { display: none; }
-  </Primitive>
 </template>
+
+<style>
+  /* Hide scrollbars cross-browser and enable momentum scroll for touch devices */
+  [data-reka-select-viewport] { scrollbar-width:none; -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch; }
+  [data-reka-select-viewport]::-webkit-scrollbar { display: none; }
+</style>

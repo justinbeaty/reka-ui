@@ -28,24 +28,26 @@ const nonce = useNonce(propNonce)
     :ref="forwardRef"
     data-reka-viewport
     role="presentation"
-    :style="{
-      // we use position: 'relative' here on the `viewport` so that when we call
-      // `selectedItem.offsetTop` in calculations, the offset is relative to the viewport
-      // (independent of the scrollUpButton).
-      position: 'relative',
-      flex: 1,
-      overflow: 'auto',
-    }"
   >
     <slot />
   </Primitive>
-  <Primitive
-    as="style"
-    :nonce="nonce"
-  >
-    /* Hide scrollbars cross-browser and enable momentum scroll for touch
-    devices */ [data-reka-viewport] { scrollbar-width:none; -ms-overflow-style: none;
-    -webkit-overflow-scrolling: touch; }
-    [data-reka-viewport]::-webkit-scrollbar { display: none; }
-  </Primitive>
 </template>
+
+<style>
+  /*
+    Hide scrollbars cross-browser and enable momentum scroll for touch devices
+    We use position: 'relative' here on the `viewport` so that when we call `selectedItem.offsetTop`
+    in calculations, the offset is relative to the viewport (independent of the scrollUpButton).
+  */
+  [data-reka-viewport] {
+    position: relative;
+    flex: 1;
+    overflow: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  [data-reka-viewport]::-webkit-scrollbar {
+    display: none;
+  }
+</style>

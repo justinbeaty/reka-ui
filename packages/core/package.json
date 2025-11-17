@@ -50,6 +50,7 @@
       "import": "./dist/resolver/index.mjs",
       "require": "./dist/resolver/index.cjs"
     },
+    "./css": "./dist/index.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.cjs",

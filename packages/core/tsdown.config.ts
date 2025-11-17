@@ -39,9 +39,9 @@ export default defineConfig({
     advancedChunks: {
       groups: [
         {
-          // Exclude d.ts files so they get bundled up
+          // Exclude d.ts and css files so they get bundled up
           // Also not possible when using unbundle mode...
-          test: /(?<!\.d\.c?ts)$/,
+          test: /(?<!\.d\.c?ts)(?<!\.css)$/,
           name: (id) => {
             const [namespace, file] = id.split('?')[0].split(/[\\/]/g).slice(-2)
             return (
